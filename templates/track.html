@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Complaint</title>
+</head>
+<body>
+
+<h2>🚆 Track Complaint</h2>
+
+<form method="POST">
+    <input type="text" name="cid" placeholder="Enter Complaint ID" required>
+    <button type="submit">Track</button>
+</form>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% if complaint %}
+  <p>Status: {{ complaint.status }}</p>
+  <p>Progress: {{ progress }}%</p>
+{% elif error %}
+  <p style="color:red">{{ error }}</p>
+{% endif %}
+
+
+</body>
+</html>

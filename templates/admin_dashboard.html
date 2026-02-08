@@ -1,0 +1,25 @@
+<h2>📊 All Complaints (HOD View)</h2>
+
+<!-- ADD THIS BUTTON HERE 👇 -->
+<a href="/admin/charts">
+    <button style="margin-bottom:15px;">📊 View Analytics</button>
+</a>
+
+<table border="1">
+<tr>
+    <th>ID</th><th>Year</th><th>Branch</th><th>Section</th>
+    <th>Priority</th><th>Status</th><th>Complaint</th>
+</tr>
+
+{% for c in complaints %}
+<tr>
+    <td>{{ c.id }}</td>
+    <td>{{ c.year }}</td>
+    <td>{{ c.branch }}</td>
+    <td>{{ c.section }}</td>
+    <td>{{ c.priority }}</td>
+    <td>{{ c.status }}</td>
+    <td>{{ c.text }}</td>
+</tr>
+{% endfor %}
+</table>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automated Complaint Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Complaint Checker</h1>
+
+    <form method="POST" action="/file">
+
+        <textarea name="complaint" placeholder="Enter your complaint here..." required></textarea>
+        <button type="submit">Check Complaint</button>
+    </form>
+
+    {% if priority %}
+<div class="result">
+    <h3>{{ message }}</h3>
+
+    <p>🆔 <b>Complaint ID:</b> {{ complaint_id }}</p>
+    <p>🔔 <b>Priority:</b> {{ priority }}</p>
+    <p>🚦 <b>Status:</b> {{ status }}</p>
+
+    <p style="margin-top:10px;">
+        🚆 Track your complaint like a train using the Complaint ID
+    </p>
+</div>
+{% endif %}
+
+
+</div>
+
+</body>
+</html>

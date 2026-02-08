@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>📊 Complaint Analytics</h2>
+
+<h3>Complaints per Branch</h3>
+<canvas id="branchChart" width="400" height="200"></canvas>
+
+<h3>Complaints per Year</h3>
+<canvas id="yearChart" width="400" height="200"></canvas>
+
+<script>
+// Use dummy arrays so VS Code sees valid JS
+let branchLabels = [];
+let branchValues = [];
+let yearLabels = [];
+let yearValues = [];
+
+/* Flask will replace these with real values when rendering */
+{% if branch_labels %}
+branchLabels = {{ branch_labels | tojson | safe }};
+branchValues = {{ branch_values | tojson | safe }};
+yearLabels = {{ year_labels | tojson | safe }};
+yearValues = {{ year_values | tojson | safe }};
+{% endif %}
+
+// Branch chart (Bar)
+new Chart(document.getElementById("branchChart"), {
+    type: "bar",
+    data: {
+        labels: branchLabels,
+        datasets: [{
+            label: "Complaints per Branch",
+            data: branchValues,
+            backgroundColor: "rgba(54, 162, 235, 0.7)"
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true },
+            title: { display: true, text: 'Complaints per Branch' }
+        }
+    }
+});
+
+// Year chart (Pie)
+new Chart(document.getElementById("yearChart"), {
+    type: "pie",
+    data: {
+        labels: yearLabels,
+        datasets: [{
+            data: yearValues,
+            backgroundColor: [
+                "#ff6384",
+                "#36a2eb",
+                "#ffce56",
+                "#8bc34a",
+                "#f87979"
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true, position: 'bottom' },
+            title: { display: true, text: 'Complaints per Year' }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

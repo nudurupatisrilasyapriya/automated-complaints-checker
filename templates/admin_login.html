@@ -1,0 +1,7 @@
+<h2>🔐 HOD Login</h2>
+<form method="POST">
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button>Login</button>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+</form>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>⭐ Feedback</h1>
+
+    <form method="POST">
+        <label>🆔 Complaint ID</label><br>
+        <input type="text" name="cid" required><br><br>
+
+        <label>⭐ Rating</label><br>
+        <select name="rating" required>
+            <option value="">Select</option>
+            <option>⭐</option>
+            <option>⭐⭐</option>
+            <option>⭐⭐⭐</option>
+            <option>⭐⭐⭐⭐</option>
+            <option>⭐⭐⭐⭐⭐</option>
+        </select><br><br>
+
+        <label>💬 Your Feedback</label><br>
+        <textarea name="comment" required></textarea><br><br>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+
+    {% if message %}
+        <div class="result">{{ message }}</div>
+    {% endif %}
+</div>
+
+</body>
+</html>

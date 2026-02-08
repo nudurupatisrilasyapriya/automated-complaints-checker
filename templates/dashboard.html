@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>📍 {{ year }} Year - {{ branch }} - Section {{ section }}</h2>
+
+
+    <a href="/file"><button>📝 File a Complaint</button></a>
+    <a href="/track"><button>🚆 Track Complaint</button></a>
+    <a href="/solved"><button>📂 Solved Complaints</button></a>
+    <a href="/feedback"><button>⭐ Give Feedback</button></a>
+</div>
+
+</body>
+</html>

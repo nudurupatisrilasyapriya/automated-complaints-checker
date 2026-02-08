@@ -1,0 +1,9 @@
+id,year,branch,section,text,priority,status,created_time
+1001,2,AIML,A,The environment in the classroom isnt really good,High,🚨 Assigned to authorities | ETA: 1 Day,1770487359.968746
+1002,2,AIML,A,"pencil gone
+",Low,📌 Logged | ETA: 5 Days,1770487397.390913
+1003,2,AIML,A,syllabus faculty,Medium,⏳ Under Review | ETA: 3 Days,1770487410.3981376
+1004,3,CSE,C,"faculty  always late to class
+",Medium,⏳ Under Review | ETA: 3 Days,1770523377.5258327
+1005,2,CSE,A,syllabus not completed in time,Medium,⏳ Under Review | ETA: 3 Days,1770529299.4088192
+1006,2,AIML,B,syllabus not completed in time,Medium,⏳ Under Review | ETA: 3 Days,1770532743.3733943

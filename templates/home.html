@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎓 College Complaint Portal</h1>
+
+    <form method="POST" action="/select">
+
+        <!-- YEAR -->
+        <label>Choose Year</label>
+        <select name="year" required>
+            <option value="">--Select Year--</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <!-- BRANCH -->
+        <label>Choose Branch</label>
+        <select name="branch" required>
+            <option value="">--Select Branch--</option>
+            <option value="CSE">CSE</option>
+            <option value="AIML">AIML</option>
+            <option value="DS">DS</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+        </select>
+
+        <!-- SECTION -->
+        <label>Enter Section</label>
+        <input type="text" name="section" placeholder="Example: A / B / C / 1 / 2" required>
+
+        <button type="submit">Continue ➡</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Solved Complaints</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>✅ Solved Complaints</h1>
+
+    {% if solved %}
+        {% for c in solved %}
+        <div class="result">
+            <p>🆔 <b>ID:</b> {{ c.id }}</p>
+            <p>🔔 <b>Priority:</b> {{ c.priority }}</p>
+            <p>📄 <b>Complaint:</b> {{ c.text }}</p>
+            <p>✅ <b>Status:</b> {{ c.status }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>😴 No solved complaints yet</p>
+    {% endif %}
+
+    <br>
+    <a href="/">⬅ Back to Home</a>
+</div>
+
+</body>
+</html>
